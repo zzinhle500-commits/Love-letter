@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For My Love ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #812d49, #300914);
+  font-family: Georgia, serif;
+  color: #f8e6c3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 {
+  color: #edcc82;
+  font-size: 30px;
+}
+
+.subtitle {
+  color: #ffe5e9;
+}
+
+.envelope {
+  width: 220px;
+  height: 145px;
+  background: #a52b4c;
+  margin: 65px auto 25px;
+  position: relative;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: 0 12px 35px #0008;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-left: 110px solid #bd4560;
+  border-right: 110px solid #bd4560;
+  border-top: 75px solid transparent;
+  z-index: 2;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 85px solid #e4b75e;
+  transform-origin: top;
+  transition: transform 0.8s;
+  z-index: 3;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.letter-icon {
+  font-size: 65px;
+  padding-top: 35px;
+}
+
+.seal {
+  position: absolute;
+  bottom: 48px;
+  left: 95px;
+  color: #f7d98b;
+  font-size: 30px;
+  z-index: 4;
+}
+
+.tap {
+  color: #e9c77b;
+}
+
+.letter {
+  display: none;
+  background: #fff3e5;
+  color: #54202f;
+  padding: 28px;
+  border-radius: 15px;
+  margin-top: 30px;
+  box-shadow: 0 10px 40px #0008;
+  animation: appear 1s ease;
+}
+
+.letter.show {
+  display: block;
+}
+
+.letter h2 {
+  color: #9d2949;
+}
+
+.letter p {
+  line-height: 1.7;
+}
+
+.question {
+  font-weight: bold;
+  color: #8d2441;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 25px;
+  min-height: 55px;
+  position: relative;
+}
+
+button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #8e1e40;
+  color: white;
+  transition: left .2s, top .2s;
+  z-index: 5;
+}
+
+#noBtn {
+  background: #e5bd72;
+  color: #451326;
+}
+
+#response {
+  font-weight: bold;
+  color: #8e1e40;
+}
+
+.celebration {
+  display: none;
+  font-size: 24px;
+  color: #e9bd65;
+  margin-top: 20px;
+}
+
+.celebration.show {
+  display: block;
+  animation: appear 1s ease;
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  animation: rise 3s linear forwards;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1><h1>For My Husband Bakhile ❤️</h1>
+<p class="subtitle">(My Golden Mushmuffin 🥹💛)</p>
+<
+
+<div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="flap"></div>
+  <div class="letter-icon">💌</div>
+  <div class="seal">♥</div>
+</div>
+
+<p class="tap" id="tap">Tap the envelope to open your letter</p>
+
+<div class="letter" id="letter">
+
+<h2>My Dearest Love ❤️</h2>
+
+<p>
+I don't always have the perfect words to explain
+how much you mean to me, but I hope this little
+surprise reminds you how special you are.
+</p>
+
+<p>
+You have become such a beautiful part of my life.
+Thank you for the memories, the laughter and
+all the little moments we share.
+</p>
+
+<p>
+I choose you, in the little moments and in the big ones.
+I hope we keep making beautiful memories together.
+</p>
+
+<p class="question">
+So, my love, will you accept this little proposal of mine? ❤️
+</p>
+
+<div class="buttons" id="buttons">
+  <button id="yesBtn">YES ❤️</button>
+  <button id="noBtn">NO 🙈</button>
+</div>
+
+<p id="response"></p>
+
+<div class="celebration" id="celebration">
+  YAAAAAY! ❤️🥹<br>
+  You've made this moment so special!<br>
+  Forever us. 💍
+</div>
+
+</div>
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("letter").classList.add("show");
+    document.getElementById("tap").style.display = "none";
+  }, 700);
+}
+
+const yesBtn = document.getElementById("yesBtn");
+const buttons = document.getElementById("buttons");
+
+function runAway() {
+  const area = buttons.getBoundingClientRect();
+
+  const maxX = Math.max(0, area.width - yesBtn.offsetWidth);
+  const maxY = 90;
+
+  yesBtn.style.position = "absolute";
+  yesBtn.style.left = Math.random() * maxX + "px";
+  yesBtn.style.top = (Math.random() * maxY - 35) + "px";
+}
+
+yesBtn.addEventListener("mouseover", runAway);
+
+yesBtn.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  runAway();
+});
+
+yesBtn.addEventListener("click", function() {
+  document.getElementById("celebration").classList.add("show");
+  buttons.style.display = "none";
+  document.getElementById("response").style.display = "none";
+
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+  }
+});
+
+document.getElementById("noBtn").addEventListener("click", function() {
+  document.getElementById("response").textContent =
+    "Awww, don't break my heart! 😂❤️ Try again!";
+});
+</script>
+
+</body>
+</html>
